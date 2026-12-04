@@ -2,7 +2,7 @@
 
 This transparent additive percentage model uses supplied market observations,
 requires only the Python standard library, and never reads the clock or network.
-It prints deterministic JSON, saves that same JSON beside this script, and
+It prints deterministic JSON, saves it to /output or beside this script when possible, and
 prints the human-readable summary supplied in the bounty specification.
 """
 
@@ -134,9 +134,15 @@ def main():
         "data": DATA,
     }
     serialized = json.dumps(result, indent=2) + "\n"
-    Path(__file__).resolve().with_name("prediction.json").write_bytes(
-        serialized.encode("utf-8")
-    )
+    # Attempting the write checks writability without extra imports or races.
+    for output_dir in (Path("/output"), Path(__file__).resolve().parent):
+        try:
+            if output_dir.is_dir():
+                (output_dir / "prediction.json").write_bytes(serialized.encode("utf-8"))
+                break
+        except OSError:
+            # File output is optional; stdout must work on read-only filesystems.
+            continue
     sys.stdout.write(serialized)
     # Print the human-readable prediction summary.
     print(

@@ -41,7 +41,7 @@ The Binance OHLC low and separately reported intraday low are preserved as disti
 python3 main.py
 ```
 
-Each run prints the same indented JSON and saves identical JSON bytes to prediction.json next to main.py, then prints the human-readable summary line above.
+Each run prints the same indented JSON and saves identical JSON bytes to prediction.json in /output when the grader provides a writable directory there, otherwise next to main.py, then prints the human-readable summary line above. If saving fails, the program still prints stdout and exits successfully.
 
 Not financial advice — a transparent toy model for a prediction bounty.
 
