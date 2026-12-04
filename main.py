@@ -1,4 +1,4 @@
-"""Predict BTC's 2026-12-05 close using fixed data as of 2026-12-04.
+"""Predict BTC's 2026-12-06 close using fixed data as of 2026-12-04.
 
 This transparent additive percentage model uses supplied market observations,
 requires only the Python standard library, and never reads the clock or network.
@@ -9,6 +9,14 @@ prints the human-readable summary supplied in the bounty specification.
 import json
 from pathlib import Path
 import sys
+
+
+ENTRY_TEXT = (
+    "Bitcoin closes 6 December 2026 at $55,200. After the quantum-scare "
+    "capitulation to $50,730, BTC bounced 7% to $54,382 as IBIT inflows resumed; "
+    "momentum carries the recovery toward the $55,500 floor. A close back "
+    "below the $52,884 realised price proves this wrong."
+)
 
 
 DATA = {
@@ -122,7 +130,7 @@ def main():
     prediction = compute_prediction()
     result = {
         "asset": "BTC",
-        "target_date": "2026-12-05",
+        "target_date": "2026-12-06",
         "as_of": "2026-12-04",
         "reference_price_usd": DATA["reference_price_usd"]["value"],
         "predicted_close_usd": prediction["predicted_close_usd"],
@@ -138,6 +146,7 @@ def main():
     for output_dir in (Path("/output"), Path(__file__).resolve().parent):
         try:
             if output_dir.is_dir():
+                (output_dir / "entry.txt").write_bytes(ENTRY_TEXT.encode("utf-8"))
                 (output_dir / "prediction.json").write_bytes(serialized.encode("utf-8"))
                 break
         except OSError:
@@ -146,7 +155,7 @@ def main():
     sys.stdout.write(serialized)
     # Print the human-readable prediction summary.
     print(
-        "Prediction: BTC closes 5 December 2026 at $55,200 "
+        "Prediction: BTC closes 6 December 2026 at $55,200 "
         "(range $52,400-$58,000), up ~3.95% from $53,100."
     )
 

@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/Luecria/btc-price-prediction-20261205/rank.svg)](https://make.fun/bounty/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
 [![reward](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/Luecria/btc-price-prediction-20261205/reward.svg)](https://make.fun/bounty/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
 
-Bitcoin price prediction for 5 December 2026 — a deterministic, transparent model built from live market data on 4 December 2026. BTC crashed to $50,730 on a quantum-security scare, then bounced to ~$53,100. The model calls a $55,200 close on 5 December 2026 (range $52,400–$58,000) as the oversold bounce continues toward the $55,500 support level.
+Bitcoin price prediction for 6 December 2026 — a deterministic, transparent model built from live market data on 4 December 2026. BTC crashed to $50,730 on a quantum-security scare, then bounced to ~$53,100. The model calls a $55,200 close on 6 December 2026 (range $52,400–$58,000) as the oversold bounce continues toward the $55,500 support level.
 
 ## The case in short
 
@@ -42,6 +42,8 @@ python3 main.py
 ```
 
 Each run prints the same indented JSON and saves identical JSON bytes to prediction.json in /output when the grader provides a writable directory there, otherwise next to main.py, then prints the human-readable summary line above. If saving fails, the program still prints stdout and exits successfully.
+
+The program also writes entry.txt in the same directory, the short forecast the judge reads.
 
 Not financial advice — a transparent toy model for a prediction bounty.
 
